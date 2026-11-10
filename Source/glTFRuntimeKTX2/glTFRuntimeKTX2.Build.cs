@@ -69,6 +69,14 @@ public class glTFRuntimeKTX2 : ModuleRules
             PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectoryMacArm64, "libktx.so"));
             RuntimeDependencies.Add("$(BinaryOutputDir)/libktx.so.4", System.IO.Path.Combine(ThirdPartyDirectoryMacArm64, "libktx.so"));
         }
+        else if (Target.Platform == UnrealTargetPlatform.Android)
+        {
+            // UBT links only the library whose parent directory matches the architecture being built
+            string ThirdPartyDirectoryAndroid = System.IO.Path.Combine(ThirdPartyDirectory, "lib", "android");
+            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectoryAndroid, "arm64-v8a", "libktx.so"));
+            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectoryAndroid, "x86_64", "libktx.so"));
+            AdditionalPropertiesForReceipt.Add("AndroidPlugin", System.IO.Path.Combine(ModuleDirectory, "glTFRuntimeKTX2_APL.xml"));
+        }
 
         PrivateIncludePaths.Add(ThirdPartyDirectoryIncludePath);
     }

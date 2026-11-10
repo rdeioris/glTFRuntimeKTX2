@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright Roberto De Ioris -->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- libUnreal.so has libktx.so as a DT_NEEDED entry, so the dynamic linker loads it from the apk -->
+	<resourceCopies>
+		<copyFile src="$S(PluginDir)/../ThirdParty/libktx2/lib/android/$S(Architecture)/libktx.so" dst="$S(BuildDir)/libs/$S(Architecture)/libktx.so"/>
+	</resourceCopies>
+</root>
